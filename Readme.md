@@ -23,18 +23,5 @@ powershell start-process %~nx0 -verb runas
 ```
 
 # UWF（有効化のみ、実質機能しない、Proのみ）
-Windowsの機能から統合書き込みフィルターを有効化して、以下をps1にして実行
-
-```bash
-$UWFInstance = Get-WmiObject -Namespace "Root\StandardCimv2\Embedded" -Class "UWF_Filter"
-
-if ($UWFInstance.CurrentEnabled -eq $false) {
-    $UWFInstance.Enable() | Out-Null
-    Write-Output "UWF has been enabled. A reboot is required to apply the changes."
-} else {
-    Write-Output "UWF is already enabled."
-}
-
-Write-Output "Please reboot your system to activate UWF."
-```
-一応保護有効化はされるが、ボリューム保護のドライブの追加ができないので実質機能しない。
+こちらへ
+https://github.com/MMX-Pentium/uwfmg-pro
